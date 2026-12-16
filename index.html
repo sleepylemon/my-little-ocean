@@ -13,6 +13,9 @@ main{padding-top:29px}.intro{display:flex;justify-content:space-between;align-it
 aside{padding:19px;border:1px solid var(--line);background:#0b2228;border-radius:24px}h2{font-size:21px}aside>p{color:var(--muted);font-size:14px;margin:5px 0 15px}.entries{display:grid;gap:10px}.card{display:grid;grid-template-columns:65px 1fr;gap:11px;padding:11px;border-radius:15px;border:1px solid #25454a;background:#112e35;align-items:center}.card canvas{width:65px;height:65px;border-radius:11px;background:radial-gradient(at 47% 40%,#23555b,#0e242a)}.name{font-weight:650}.latin{color:var(--muted);font-size:12px}.stepper{display:flex;align-items:center;gap:9px;margin-top:7px}.stepper output{text-align:center;min-width:17px;font-size:14px}.adjust{width:33px;height:32px;border:1px solid #37615e;background:#193f41;border-radius:9px;line-height:1;font-size:20px}.add{color:var(--mint)}.note{color:var(--muted);font-size:13px;margin:15px 1px 0}.focus .intro,.focus aside{display:none}.focus .layout{grid-template-columns:1fr}.focus .tank{min-height:calc(100dvh - 146px)}
 @media(max-width:850px){.shell{padding:0 17px 19px}.layout{grid-template-columns:1fr}.tank{min-height:clamp(375px,62vw,570px)}.entries{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-template-columns:1fr}.card canvas{width:100%;height:88px}.top{height:65px}}
 @media(max-width:540px){.shell{padding:0 12px 16px}.brand{font-size:19px;gap:8px}.mark{width:32px;height:32px}.mode{padding:6px 11px}.intro{align-items:start;flex-direction:column;gap:9px}.sub{margin-top:8px}.tank{min-height:390px}aside{padding:14px}.entries{gap:7px}.card{padding:7px;gap:7px}.card canvas{height:62px}.name{font-size:14px}.latin{display:none}.stepper{gap:3px;justify-content:space-between}.adjust{width:29px}}
+.tank.is-zoomed #water{touch-action:none;cursor:grab}.tank.is-panning #water{cursor:grabbing}.tank:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.view-tools{position:absolute;inset:auto 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}.view-tools button,.zoom-group{pointer-events:auto;color:var(--text);background:#061c26ed;border:1px solid #67969d;border-radius:24px}.view-tools button{font-size:14px;min-height:44px;padding:0 13px}.view-tools button:hover:not(:disabled),.view-tools button[aria-pressed="true"]{background:#1b484c}.zoom-group{display:flex;align-items:center;overflow:hidden}.zoom-group button{border:0;border-radius:0;background:transparent;min-width:42px;padding:0 8px}.zoom-group button:focus-visible{outline-offset:-3px}.zoom-group .zoom-level{font-variant-numeric:tabular-nums;min-width:60px;border-inline:1px solid #67969d}
+@media(max-width:365px){.view-tools{inset-inline:9px}.view-tools button{padding-inline:8px}.zoom-group button{min-width:35px}.zoom-group .zoom-level{min-width:49px}}
 </style>
 <div class="shell">
 <header class="top">
@@ -25,11 +28,20 @@ aside{padding:19px;border:1px solid var(--line);background:#0b2228;border-radius
 <section class="tank" aria-label="ตู้ปลาทะเลเสมือน">
 <canvas id="water" aria-hidden="true"></canvas>
 <div class="glass"><button id="light" type="button" aria-pressed="false">โหมดกลางคืน</button><button id="pause" type="button" aria-pressed="false">หยุดการเคลื่อนไหว</button></div>
+<div class="view-tools">
+  <button id="reef" type="button" aria-pressed="false">ดูโซนนูดี้</button>
+  <div class="zoom-group" role="group" aria-label="ซูมตู้ปลา">
+    <button id="zoom-out" type="button" aria-label="ซูมออก">−</button>
+    <button id="zoom-reset" class="zoom-level" type="button" title="กลับไปดูทั้งตู้">100%</button>
+    <button id="zoom-in" type="button" aria-label="ซูมเข้า">+</button>
+  </div>
+</div>
 </section>
 <aside>
 <h2>สัตว์ทะเล</h2>
 <p>เลือกสัตว์ที่อยากเลี้ยงในตู้</p>
 <div id="entries" class="entries"></div>
+<div class="note">เมื่อซูมแล้ว ลากในตู้เพื่อเลื่อนมุมมอง</div>
 <div id="note" class="note">บันทึกตู้บนเบราว์เซอร์นี้อัตโนมัติ</div>
 </aside>
 </div>
@@ -55,6 +67,7 @@ const counts = Object.fromEntries(catalog.map(({id}) => {
 let night = saved.night === true;
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const water = document.querySelector('#water');
+const tank = water.closest('.tank');
 const ctx = water.getContext('2d');
 const backdrop = document.createElement('canvas');
 const entries = new Map();
@@ -69,6 +82,13 @@ let animation = null;
 const light = document.querySelector('#light');
 const pause = document.querySelector('#pause');
 const focus = document.querySelector('#focus');
+const reef = document.querySelector('#reef');
+const zoomIn = document.querySelector('#zoom-in');
+const zoomOut = document.querySelector('#zoom-out');
+const zoomReset = document.querySelector('#zoom-reset');
+const camera = {zoom:1,x:.5,y:.5,reef:false};
+const maxZoom = 3;
+let drag = null;
 
 function save() {
   try { localStorage.setItem(storageKey,JSON.stringify({counts,night})); }
@@ -149,6 +169,60 @@ focus.addEventListener('click',() => {
   focus.textContent = active ? 'กลับไปจัดตู้' : 'ชมเต็มพื้นที่';
   focus.setAttribute('aria-pressed',active);
 });
+
+function view(zoom,x,y,reefView=false) {
+  camera.zoom = Math.max(1,Math.min(maxZoom,zoom));
+  const edge = .5/camera.zoom;
+  camera.x = Math.max(edge,Math.min(1-edge,x));
+  camera.y = Math.max(edge,Math.min(1-edge,y));
+  camera.reef = reefView;
+  tank.classList.toggle('is-zoomed',camera.zoom>1);
+  tank.tabIndex = camera.zoom > 1 ? 0 : -1;
+  reef.setAttribute('aria-pressed',reefView);
+  reef.textContent = reefView ? 'กลับไปดูทั้งตู้' : 'ดูโซนนูดี้';
+  zoomIn.disabled = camera.zoom === maxZoom;
+  zoomOut.disabled = camera.zoom === 1;
+  zoomReset.textContent = Math.round(camera.zoom*100) + '%';
+  zoomReset.setAttribute('aria-label','ซูม ' + zoomReset.textContent + ' กลับไปดูทั้งตู้');
+  if(paused) paint();
+}
+function resetView() {
+  view(1,.5,.5);
+}
+zoomIn.addEventListener('click',() => view(camera.zoom+.5,camera.x,camera.y));
+zoomOut.addEventListener('click',() => view(camera.zoom-.5,camera.x,camera.y));
+zoomReset.addEventListener('click',resetView);
+reef.addEventListener('click',() => camera.reef ? resetView() : view(2.75,.41,.84,true));
+tank.addEventListener('keydown',(event) => {
+  if(camera.zoom === 1) return;
+  if(event.key === 'Escape') resetView();
+  const step = .12/camera.zoom;
+  const direction = {ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[event.key];
+  if(direction && event.target === tank) {
+    event.preventDefault();
+    view(camera.zoom,camera.x+direction[0],camera.y+direction[1]);
+  }
+});
+water.addEventListener('pointerdown',(event) => {
+  if(camera.zoom === 1 || event.button !== 0 || drag) return;
+  drag = {id:event.pointerId,x:event.clientX,y:event.clientY};
+  water.setPointerCapture(event.pointerId);
+  tank.classList.add('is-panning');
+});
+water.addEventListener('pointermove',(event) => {
+  if(drag?.id !== event.pointerId) return;
+  view(camera.zoom,camera.x-(event.clientX-drag.x)/(width*camera.zoom),
+    camera.y-(event.clientY-drag.y)/(height*camera.zoom));
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture']) {
+  water.addEventListener(type,(event) => {
+    if(drag?.id !== event.pointerId) return;
+    drag = null;
+    tank.classList.remove('is-panning');
+  });
+}
 
 function gradient(c,x,y,x2,y2,colors) {
   const g = c.createLinearGradient(x,y,x2,y2);
@@ -288,12 +362,20 @@ function makeBackdrop() {
       }
     }
   }
+  for(let i=0;i<34;i++) {
+    const x=width*(.28+random()*.27);
+    const y=height*(.865+random()*.055);
+    const size=(1+random()*12)*Math.min(1,width/650);
+    oval(b,x,y,size,size*.56,['#254750','#385954','#704f59','#9a7263'][i%4],random()-.5);
+  }
 }
 const particleRandom=randomGenerator(40);
 const particles=Array.from({length:99},() => [particleRandom(),particleRandom(),particleRandom()]);
 function paint() {
   if(!width || !height) return;
   ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+  ctx.translate(width*(.5-camera.x*camera.zoom),height*(.5-camera.y*camera.zoom));
+  ctx.scale(camera.zoom,camera.zoom);
   ctx.drawImage(backdrop,0,0,width,height);
   for(let i=0;i<10;i++) {
     const origin=width*(.19+i*.051);
@@ -316,10 +398,10 @@ function paint() {
     const shark=species.id==='shark';
     const nudi=species.id==='nudi';
     const motion=time*(shark?.16:nudi?.095:.25)+phase;
-    const x=width*(.5+Math.sin(motion)*(shark?.28:.40));
-    const y=height*((shark?.31:nudi?.79:.45)+depth*(nudi?.10:.22))+Math.sin(motion*1.7)*(nudi?4:12);
+    const x=width*(nudi ? .41+Math.sin(motion)*.12 : .5+Math.sin(motion)*(shark?.28:.40));
+    const y=height*((shark?.31:nudi?.80:.45)+depth*(nudi?.07:.22))+Math.sin(motion*1.7)*(nudi?4:12);
     const turn=Math.cos(motion);
-    const scale=Math.min(1.15,width/(shark?640:480))*(.75+depth*.46);
+    const scale=Math.min(1.15,width/(shark?640:480))*(.75+depth*.46)*(nudi?.57:1);
     ctx.save();
     ctx.translate(x,y);
     ctx.scale((turn<0?-1:1)*scale*(.62+Math.abs(turn)*.38),scale);
@@ -353,6 +435,7 @@ new ResizeObserver(() => {
   paint();
 }).observe(water);
 updateControls();
+resetView();
 if(!paused) begin();
 </script>
 </html>
