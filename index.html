@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08181e">
+<title>My Little Ocean · ตู้ทะเลของฉัน</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;--bg:#08181e;--panel:#0c2228;--line:#224047;--text:#f0f8f6;--muted:#a1bcbf;--mint:#a3f1d4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 16% 7%,#102f35,transparent 55%),var(--bg);color:var(--text)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.38;cursor:default}
+.shell{max-width:1600px;margin:auto;padding:0 34px 28px}.top{height:79px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-family:Georgia,serif;font-size:23px}.mark{height:39px;width:39px;display:grid;place-items:center;border-radius:50%;background:#1b453f;color:var(--mint);font:28px Georgia}.mode{border:1px solid var(--line);border-radius:40px;background:#10292e;padding:8px 15px;font-size:14px}.mode:hover,.adjust:hover:not(:disabled){background:#26504e}
+main{padding-top:29px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:23px;gap:10px}h1,h2,p{margin:0}h1{font:clamp(38px,5vw,72px)/1 Georgia,serif;letter-spacing:-.055em}.sub{color:var(--muted);margin-top:12px}.count{color:var(--mint);white-space:nowrap;font-size:14px;padding:8px 13px;border-radius:30px;background:#102f32;border:1px solid #28504b}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.tank{min-height:565px;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid #35646c;background:#103740;box-shadow:0 22px 55px #0005}.tank canvas{position:absolute;inset:0;width:100%;height:100%}.glass{position:absolute;top:16px;left:16px;display:flex;gap:8px}.glass button{font-size:14px;border-radius:40px;border:1px solid #b4ffff46;background:#061c26bf;padding:8px 12px;backdrop-filter:blur(12px)}.glass button:hover{background:#123b44}
+aside{padding:19px;border:1px solid var(--line);background:#0b2228;border-radius:24px}h2{font-size:21px}aside>p{color:var(--muted);font-size:14px;margin:5px 0 15px}.entries{display:grid;gap:10px}.card{display:grid;grid-template-columns:65px 1fr;gap:11px;padding:11px;border-radius:15px;border:1px solid #25454a;background:#112e35;align-items:center}.card canvas{width:65px;height:65px;border-radius:11px;background:radial-gradient(at 47% 40%,#23555b,#0e242a)}.name{font-weight:650}.latin{color:var(--muted);font-size:12px}.stepper{display:flex;align-items:center;gap:9px;margin-top:7px}.stepper output{text-align:center;min-width:17px;font-size:14px}.adjust{width:33px;height:32px;border:1px solid #37615e;background:#193f41;border-radius:9px;line-height:1;font-size:20px}.add{color:var(--mint)}.note{color:var(--muted);font-size:13px;margin:15px 1px 0}.focus .intro,.focus aside{display:none}.focus .layout{grid-template-columns:1fr}.focus .tank{min-height:calc(100dvh - 146px)}
+@media(max-width:850px){.shell{padding:0 17px 19px}.layout{grid-template-columns:1fr}.tank{min-height:clamp(375px,62vw,570px)}.entries{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-template-columns:1fr}.card canvas{width:100%;height:88px}.top{height:65px}}
+@media(max-width:540px){.shell{padding:0 12px 16px}.brand{font-size:19px;gap:8px}.mark{width:32px;height:32px}.mode{padding:6px 11px}.intro{align-items:start;flex-direction:column;gap:9px}.sub{margin-top:8px}.tank{min-height:390px}aside{padding:14px}.entries{gap:7px}.card{padding:7px;gap:7px}.card canvas{height:62px}.name{font-size:14px}.latin{display:none}.stepper{gap:3px;justify-content:space-between}.adjust{width:29px}}
+</style>
+<div class="shell">
+<header class="top">
+<div class="brand"><span class="mark" aria-hidden="true">≈</span> My Little Ocean</div>
+<button id="focus" class="mode" type="button" aria-pressed="false">ชมเต็มพื้นที่</button>
+</header>
+<main>
+<section class="intro"><div><h1>My Little Ocean</h1><p class="sub">ตู้ทะเลส่วนตัวของคุณ</p></div><div class="count" id="count" role="status"></div></section>
+<div class="layout">
+<section class="tank" aria-label="ตู้ปลาทะเลเสมือน">
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="glass"><button id="light" type="button" aria-pressed="false">โหมดกลางคืน</button><button id="pause" type="button" aria-pressed="false">หยุดการเคลื่อนไหว</button></div>
+</section>
+<aside>
+<h2>สัตว์ทะเล</h2>
+<p>เลือกสัตว์ที่อยากเลี้ยงในตู้</p>
+<div id="entries" class="entries"></div>
+<div id="note" class="note">บันทึกตู้บนเบราว์เซอร์นี้อัตโนมัติ</div>
+</aside>
+</div>
+</main>
+</div>
+<script>
+'use strict';
+const catalog = [
+  {id:'nudi',name:'นูดี้',english:'Nudibranch',width:104,draw:drawNudi},
+  {id:'octopus',name:'ปลาหมึกสาย',english:'Octopus',width:138,draw:drawOctopus},
+  {id:'shark',name:'ฉลามวาฬ',english:'Whale shark',width:337,draw:drawShark}
+];
+const maxCount = 8;
+const storageKey = 'my-little-ocean:v1';
+const note = document.querySelector('#note');
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; }
+catch { note.textContent = 'เบราว์เซอร์นี้อาจจำตู้ไม่ได้'; }
+const counts = Object.fromEntries(catalog.map(({id}) => {
+  const value = saved.counts?.[id];
+  return [id, Number.isInteger(value) ? Math.max(0,Math.min(maxCount,value)) : 1];
+}));
+let night = saved.night === true;
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const water = document.querySelector('#water');
+const ctx = water.getContext('2d');
+const backdrop = document.createElement('canvas');
+const entries = new Map();
+const animals = [];
+let width = 0;
+let height = 0;
+let pixelRatio = 1;
+let time = 0;
+let lastFrame = null;
+let nextAnimalId = 0;
+let animation = null;
+const light = document.querySelector('#light');
+const pause = document.querySelector('#pause');
+const focus = document.querySelector('#focus');
+
+function save() {
+  try { localStorage.setItem(storageKey,JSON.stringify({counts,night})); }
+  catch { note.textContent = 'เบราว์เซอร์นี้บันทึกตู้ไม่ได้'; }
+}
+function updateControls() {
+  const total = catalog.reduce((sum,{id}) => sum + counts[id],0);
+  document.querySelector('#count').textContent = total + ' ตัวในตู้';
+  for (const [id,{value,add,remove}] of entries) {
+    value.textContent = counts[id];
+    add.disabled = counts[id] >= maxCount;
+    remove.disabled = counts[id] <= 0;
+  }
+  light.setAttribute('aria-pressed',night);
+  light.textContent = night ? 'โหมดกลางวัน' : 'โหมดกลางคืน';
+  pause.setAttribute('aria-pressed',paused);
+  pause.textContent = paused ? 'เล่นต่อ' : 'หยุดการเคลื่อนไหว';
+}
+function addAnimal(species) {
+  const index = nextAnimalId++;
+  animals.push({species,phase:((index * .618 + .34) % 1) * Math.PI * 2,depth:((index * .411 + .06) % 1)});
+}
+function change(species,delta) {
+  const count = counts[species.id] + delta;
+  if(count < 0 || count > maxCount) return;
+  counts[species.id] = count;
+  if(delta > 0) addAnimal(species);
+  else animals.splice(animals.findLastIndex(animal => animal.species === species),1);
+  save();
+  updateControls();
+  if(paused) paint();
+}
+function button(label,title,action) {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.className = label === '+' ? 'adjust add' : 'adjust';
+  element.textContent = label;
+  element.setAttribute('aria-label',title);
+  element.addEventListener('click',action);
+  return element;
+}
+for (const species of catalog) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = '<canvas width="180" height="160" aria-hidden="true"></canvas><div><div class="name"></div><div class="latin"></div><div class="stepper"></div></div>';
+  card.querySelector('.name').textContent = species.name;
+  card.querySelector('.latin').textContent = species.english;
+  const thumb = card.querySelector('canvas').getContext('2d');
+  thumb.translate(90,80);
+  thumb.scale(143/species.width,143/species.width);
+  species.draw(thumb,0);
+  const value = document.createElement('output');
+  value.setAttribute('aria-label','จำนวน' + species.name);
+  const remove = button('−','นำ' + species.name + 'ออกหนึ่งตัว',() => change(species,-1));
+  const add = button('+','เพิ่ม' + species.name + 'หนึ่งตัว',() => change(species,1));
+  card.querySelector('.stepper').append(remove,value,add);
+  document.querySelector('#entries').append(card);
+  entries.set(species.id,{value,add,remove});
+  for(let i=0;i<counts[species.id];i++) addAnimal(species);
+}
+light.addEventListener('click',() => {
+  night = !night;
+  save();
+  updateControls();
+  makeBackdrop();
+  if(paused) paint();
+});
+pause.addEventListener('click',() => {
+  paused = !paused;
+  updateControls();
+  if(paused) {
+    cancelAnimationFrame(animation);
+    animation = null;
+  } else begin();
+});
+focus.addEventListener('click',() => {
+  const active = document.body.classList.toggle('focus');
+  focus.textContent = active ? 'กลับไปจัดตู้' : 'ชมเต็มพื้นที่';
+  focus.setAttribute('aria-pressed',active);
+});
+
+function gradient(c,x,y,x2,y2,colors) {
+  const g = c.createLinearGradient(x,y,x2,y2);
+  colors.forEach(([stop,color]) => g.addColorStop(stop,color));
+  return g;
+}
+function oval(c,x,y,rx,ry,fill,angle=0) {
+  c.beginPath();
+  c.ellipse(x,y,rx,ry,angle,0,Math.PI*2);
+  c.fillStyle = fill;
+  c.fill();
+}
+function drawShark(c,t) {
+  const bend = Math.sin(t*2.5)*8;
+  c.fillStyle = gradient(c,15,-48,35,38,[[0,'#4f8f9d'],[1,'#174955']]);
+  c.beginPath();
+  c.moveTo(33,-19);c.quadraticCurveTo(18,-33,12,-53);c.quadraticCurveTo(-5,-51,-26,-18);
+  c.moveTo(-17,15);c.quadraticCurveTo(15,55,43,55);c.quadraticCurveTo(37,32,57,11);c.fill();
+  c.fillStyle = gradient(c,0,-40,0,37,[[0,'#66a6ae'],[.36,'#397b8f'],[.62,'#2c657a'],[.86,'#9fb8b5'],[1,'#dbded1']]);
+  c.beginPath();
+  c.moveTo(151,-11);c.bezierCurveTo(122,-42,31,-37,-39,-24);
+  c.bezierCurveTo(-84,-17,-100,-6,-121,-5+bend);
+  c.quadraticCurveTo(-139,-29+bend,-162,-46+bend);
+  c.quadraticCurveTo(-154,-11+bend,-137,1+bend);
+  c.quadraticCurveTo(-153,20+bend,-156,35+bend);
+  c.quadraticCurveTo(-133,25+bend,-119,7+bend);
+  c.bezierCurveTo(-62,6,-40,30,60,34);
+  c.bezierCurveTo(111,37,156,22,154,9);
+  c.quadraticCurveTo(162,2,151,-11);c.fill();
+  c.save();c.clip();
+  for(let row=0;row<5;row++) {
+    for(let i=0;i<18;i++) {
+      const x=-112+i*13+Math.sin(i*2+row)*4;
+      const y=-31+row*10+Math.sin(i*.61+row)*3;
+      oval(c,x,y,1.2+(i%3)*.31,1.1+(row%3)*.28,'#d5f0dfaa');
+    }
+  }
+  c.restore();
+  c.beginPath();c.moveTo(151,10);c.quadraticCurveTo(139,15,124,13);c.strokeStyle='#193840';c.lineWidth=1.5;c.stroke();
+  for(let i=0;i<4;i++) {
+    c.beginPath();c.moveTo(85-i*5,3);c.quadraticCurveTo(84-i*5,9,87-i*5,16);c.strokeStyle='#203f49aa';c.lineWidth=1;c.stroke();
+  }
+  oval(c,130,-4,3.1,2.8,'#0c2129');
+  oval(c,131,-5,1,1,'#eafbf0');
+}
+function drawOctopus(c,t) {
+  for(let i=0;i<8;i++) {
+    const side = i < 4 ? -1 : 1;
+    const span = (i%4+1)*12;
+    const curl = Math.sin(t*2+i)*8;
+    c.beginPath();
+    c.moveTo(side*(11+span*.26),2);
+    c.bezierCurveTo(side*(span*.8),35,side*(span+17),31+curl,side*(span+13),14+curl);
+    c.strokeStyle = i%2 ? '#c27893' : '#955978';
+    c.lineWidth = 9;c.lineCap = 'round';c.stroke();
+    oval(c,side*(span+13),20+curl,2.2,1.5,'#ffb7ab');
+  }
+  oval(c,0,-9,29,30,gradient(c,-22,-42,18,23,[[0,'#ffcab2'],[.41,'#d98794'],[1,'#734964']]),.1);
+  for(let i=0;i<15;i++) oval(c,Math.sin(i*8)*22,-10+Math.sin(i*3)*21,1.04,1.04,'#ffe4bc92');
+  for(const side of [-1,1]) {
+    oval(c,side*21,0,7,6,'#f4b993');
+    oval(c,side*22,0,4,2.6,'#22212d');
+    oval(c,side*22+1,-1,1,1,'#ffe6bb');
+  }
+}
+function drawNudi(c,t) {
+  oval(c,0,7,42,12,'#362b51');
+  for(let i=0;i<10;i++) {
+    const x=-40+i*8.7;
+    oval(c,x,2+Math.sin(t*3+i)*2,8,12+(i%3)*2,gradient(c,x,-16,x,15,[[0,'#ffecae'],[.32,'#fcaa68'],[1,'#b74765']]),-.33);
+  }
+  oval(c,3,7,43,8,'#7ec5c4',-.03);
+  oval(c,34,1,14,10,'#eb815c');
+  for(let i=0;i<6;i++) {
+    const x=-20+i*4;
+    oval(c,x,-10-Math.sin(i*.75)*6,2.6,8,'#f7c38e',(i-3)*.22);
+  }
+  for(let i=0;i<2;i++) {
+    const x=30+i*8;
+    oval(c,x,-11,2.7,10,'#e47163',-.27);
+    oval(c,x+2,-18,2.7,5,'#ffd99c',-.27);
+  }
+}
+function randomGenerator(seed) {
+  return () => {
+    seed = (1664525*seed+1013904223) >>> 0;
+    return seed/4294967296;
+  };
+}
+function makeBackdrop() {
+  if(!width || !height) return;
+  backdrop.width=water.width;
+  backdrop.height=water.height;
+  const b=backdrop.getContext('2d');
+  b.scale(pixelRatio,pixelRatio);
+  b.fillStyle=gradient(b,0,0,0,height,night
+    ? [[0,'#254562'],[.46,'#103047'],[1,'#050d20']]
+    : [[0,'#429398'],[.27,'#196275'],[.69,'#0b3449'],[1,'#081b2a']]);
+  b.fillRect(0,0,width,height);
+  const glow=b.createRadialGradient(width*.47,-height*.06,0,width*.47,0,width*.78);
+  glow.addColorStop(0,night?'#b5caeb6c':'#c1ffe0ab');
+  glow.addColorStop(1,'#9effed00');
+  b.fillStyle=glow;b.fillRect(0,0,width,height);
+  const random=randomGenerator(812);
+  for(let layer=0;layer<4;layer++) {
+    b.fillStyle=['#123744','#0c2937','#0a202d','#06151f'][layer];
+    b.beginPath();b.moveTo(0,height);
+    for(let i=0;i<=36;i++) {
+      const x=i/36*width;
+      const edge=Math.abs(i-18)/18;
+      const y=height*(.81+layer*.044-(.29-layer*.05)*edge**2-random()*.045);
+      b.lineTo(x,y);
+    }
+    b.lineTo(width,height);b.fill();
+  }
+  for(let i=0;i<170;i++) {
+    const x=random()*width;
+    const edge=Math.abs(x/width-.5)*2;
+    const y=height*(.94-edge**2*.18+random()*.10);
+    const size=(3+random()*31)*Math.min(1,width/680);
+    oval(b,x,y,size,size*.35,['#102c37','#183845','#0b222c','#203e46'][i%4],random()-.5);
+  }
+  for(let i=0;i<26;i++) {
+    const right=i%2===0;
+    const x=(right?.83+random()*.19:random()*.20)*width;
+    const y=height*(.93+random()*.095-Math.abs(x/width-.5)**2*.3);
+    const size=(16+random()*48)*Math.min(1,width/570);
+    b.strokeStyle=['#406b65','#245151','#90565a','#ac7167'][i%4];
+    b.lineCap='round';
+    for(let branch=-2;branch<=2;branch++) {
+      const tip=x+branch*size*.26;
+      b.lineWidth=(branch===0?3:2)*Math.min(1,width/570);
+      b.beginPath();b.moveTo(x,y);b.quadraticCurveTo(tip,y-size*.48,tip,y-size*(.74+random()*.35));b.stroke();
+      for(let twig=1;twig<=2;twig++) {
+        const yy=y-size*(.28+twig*.19);
+        b.beginPath();b.moveTo(x+(tip-x)*.7,yy);b.lineTo(tip+(twig%2?-1:1)*size*.15,yy-size*.2);b.stroke();
+      }
+    }
+  }
+}
+const particleRandom=randomGenerator(40);
+const particles=Array.from({length:99},() => [particleRandom(),particleRandom(),particleRandom()]);
+function paint() {
+  if(!width || !height) return;
+  ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+  ctx.drawImage(backdrop,0,0,width,height);
+  for(let i=0;i<10;i++) {
+    const origin=width*(.19+i*.051);
+    const drift=Math.sin(time*.18+i*.78)*width*.06;
+    ctx.beginPath();
+    ctx.moveTo(origin,0);
+    ctx.lineTo(origin+width*.023,0);
+    ctx.lineTo(origin+drift+width*(i-4)*.068,height*.89);
+    ctx.lineTo(origin+drift+width*(i-5)*.075,height*.89);
+    ctx.fillStyle=gradient(ctx,0,0,0,height,[[0,night?'#c0dfff12':'#b7ffdd28'],[1,'#b7ffdd00']]);
+    ctx.fill();
+  }
+  for(const [x,y,z] of particles) {
+    const yy=((y-time*.006*(1+z))%1+1)%1*height;
+    const xx=x*width+Math.sin(time*.33+y*49)*5;
+    oval(ctx,xx,yy,.52+z*1.53,.52+z*1.53,z>.88?'#d5ffef62':'#c5fff132');
+  }
+  for(const animal of animals) {
+    const {species,depth,phase}=animal;
+    const shark=species.id==='shark';
+    const nudi=species.id==='nudi';
+    const motion=time*(shark?.16:nudi?.095:.25)+phase;
+    const x=width*(.5+Math.sin(motion)*(shark?.28:.40));
+    const y=height*((shark?.31:nudi?.79:.45)+depth*(nudi?.10:.22))+Math.sin(motion*1.7)*(nudi?4:12);
+    const turn=Math.cos(motion);
+    const scale=Math.min(1.15,width/(shark?640:480))*(.75+depth*.46);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale((turn<0?-1:1)*scale*(.62+Math.abs(turn)*.38),scale);
+    if(night) ctx.filter='brightness(.75) saturate(.78)';
+    species.draw(ctx,time+phase);
+    ctx.restore();
+  }
+  const vignette=ctx.createRadialGradient(width*.5,height*.37,Math.min(width,height)*.17,width*.5,height*.50,Math.hypot(width,height)*.53);
+  vignette.addColorStop(0,'#00101b00');
+  vignette.addColorStop(1,'#000f1c99');
+  ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
+}
+function frame(now) {
+  if(lastFrame !== null) time += Math.min((now-lastFrame)/1000,.05);
+  lastFrame=now;
+  paint();
+  animation=requestAnimationFrame(frame);
+}
+function begin() {
+  lastFrame=null;
+  if(animation === null) animation=requestAnimationFrame(frame);
+}
+new ResizeObserver(() => {
+  const bounds=water.getBoundingClientRect();
+  width=bounds.width;
+  height=bounds.height;
+  pixelRatio=Math.min(devicePixelRatio || 1,2);
+  water.width=Math.round(width*pixelRatio);
+  water.height=Math.round(height*pixelRatio);
+  makeBackdrop();
+  paint();
+}).observe(water);
+updateControls();
+if(!paused) begin();
+</script>
+</html>
