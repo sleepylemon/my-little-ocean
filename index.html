@@ -2,25 +2,120 @@
 <html lang="th">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08181e">
-<meta name="ocean-version" content="nudi-reef-1">
+<meta name="theme-color" content="#08162a">
+<meta name="ocean-version" content="pixel-ocean-2">
 <title>My Little Ocean · ตู้ทะเลของฉัน</title>
 <style>
-:root{color-scheme:dark;font:16px system-ui,sans-serif;--bg:#08181e;--panel:#0c2228;--line:#224047;--text:#f0f8f6;--muted:#a1bcbf;--mint:#a3f1d4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 16% 7%,#102f35,transparent 55%),var(--bg);color:var(--text)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.38;cursor:default}
-.shell{max-width:1600px;margin:auto;padding:0 34px 28px}.top{height:79px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-family:Georgia,serif;font-size:23px}.mark{height:39px;width:39px;display:grid;place-items:center;border-radius:50%;background:#1b453f;color:var(--mint);font:28px Georgia}.mode{border:1px solid var(--line);border-radius:40px;background:#10292e;padding:8px 15px;font-size:14px}.mode:hover,.adjust:hover:not(:disabled){background:#26504e}
-main{padding-top:29px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:23px;gap:10px}h1,h2,p{margin:0}h1{font:clamp(38px,5vw,72px)/1 Georgia,serif;letter-spacing:-.055em}.sub{color:var(--muted);margin-top:12px}.count{color:var(--mint);white-space:nowrap;font-size:14px;padding:8px 13px;border-radius:30px;background:#102f32;border:1px solid #28504b}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.tank{min-height:565px;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid #35646c;background:#103740;box-shadow:0 22px 55px #0005}.tank canvas{position:absolute;inset:0;width:100%;height:100%}.glass{position:absolute;top:16px;left:16px;display:flex;gap:8px}.glass button{font-size:14px;border-radius:40px;border:1px solid #b4ffff46;background:#061c26bf;padding:8px 12px;backdrop-filter:blur(12px)}.glass button:hover{background:#123b44}
-aside{padding:19px;border:1px solid var(--line);background:#0b2228;border-radius:24px}h2{font-size:21px}aside>p{color:var(--muted);font-size:14px;margin:5px 0 15px}.entries{display:grid;gap:10px}.card{display:grid;grid-template-columns:65px 1fr;gap:11px;padding:11px;border-radius:15px;border:1px solid #25454a;background:#112e35;align-items:center}.card.is-nudi canvas{image-rendering:pixelated}.card canvas{width:65px;height:65px;border-radius:11px;background:radial-gradient(at 47% 40%,#23555b,#0e242a)}.name{font-weight:650}.latin{color:var(--muted);font-size:12px}.stepper{display:flex;align-items:center;gap:9px;margin-top:7px}.stepper output{text-align:center;min-width:17px;font-size:14px}.adjust{width:33px;height:32px;border:1px solid #37615e;background:#193f41;border-radius:9px;line-height:1;font-size:20px}.add{color:var(--mint)}.note{color:var(--muted);font-size:13px;margin:15px 1px 0}.focus .intro,.focus aside{display:none}.focus .layout{grid-template-columns:1fr}.focus .tank{min-height:calc(100dvh - 146px)}
-@media(max-width:850px){.shell{padding:0 17px 19px}.layout{grid-template-columns:1fr}.tank{min-height:clamp(375px,62vw,570px)}.entries{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-template-columns:1fr}.card canvas{width:100%;height:88px}.top{height:65px}}
-@media(max-width:540px){.shell{padding:0 12px 16px}.brand{font-size:19px;gap:8px}.mark{width:32px;height:32px}.mode{padding:6px 11px}.intro{align-items:start;flex-direction:column;gap:9px}.sub{margin-top:8px}.tank{min-height:390px}aside{padding:14px}.entries{gap:7px}.card{padding:7px;gap:7px}.card canvas{height:62px}.name{font-size:14px}.latin{display:none}.stepper{gap:3px;justify-content:space-between}.adjust{width:29px}}
-.tank.is-zoomed #water{touch-action:none;cursor:grab}.tank.is-panning #water{cursor:grabbing}.tank:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.view-tools{position:absolute;inset:auto 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}.view-tools button,.zoom-group{pointer-events:auto;color:var(--text);background:#061c26ed;border:1px solid #67969d;border-radius:24px}.view-tools button{font-size:14px;min-height:44px;padding:0 13px}.view-tools button:hover:not(:disabled),.view-tools button[aria-pressed="true"]{background:#1b484c}.zoom-group{display:flex;align-items:center;overflow:hidden}.zoom-group button{border:0;border-radius:0;background:transparent;min-width:42px;padding:0 8px}.zoom-group button:focus-visible{outline-offset:-3px}.zoom-group .zoom-level{font-variant-numeric:tabular-nums;min-width:60px;border-inline:1px solid #67969d}
-@media(max-width:365px){.view-tools{inset-inline:9px}.view-tools button{padding-inline:8px}.zoom-group button{min-width:35px}.zoom-group .zoom-level{min-width:49px}}
+@font-face {font-family:Ocean Wordmark;src:url(data:font/woff;base64,d09GRgABAAAAAAPUAAoAAAAACfQAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC4AAABgRQBEaWNtYXAAAAGoAAAAUAAAAGwBjAGFZ2x5ZgAAAhQAAAEVAAAGotjWa5xoZWFkAAAA9AAAADYAAAA2L5yJHGhoZWEAAAEsAAAAHwAAACQFKgIgaG10eAAAAZQAAAAUAAAAHgYiAABsb2NhAAAB+AAAABoAAAAaCkcIpW1heHAAAAFMAAAAGAAAACAAIABObmFtZQAAAywAAACBAAAA5Bmy3ddwb3N0AAADsAAAACQAAAA6AQEA4wABAAAAAQAApsw9R18PPPUAAwPoAAAAAOdJIsAAAAAA50kiwAAAAAAB9AK8AAAAAwACAAAAAAAAeJxjYGRgYDb578PAwJTEwMCQx/iFASiCApgBUoEDTwB4nGNgZGBg4GHwYRBmAAEmBjQAAArGAG94nGNgZvJhnMDAysDCQBgwInPsgQBIKTBEMpv892FgYDZh2IKmXoGBAQC/9ATvAAB4nGNKYmBgjGNgYALSmAAAHPIBKHicY2BgYGJgYGAGYhEgyQimWRgigLQQgwBQhIlBgcGRwZnBlcGTwZ8hhCHy/3+gHELMByL2/+H/g/8P/N//f8//Xf+3/d8ENgkNAAB6qBcCAAAAAAAAAGcAswESAWQBowILAnYC1AMTA1EAAHicpZRLCsIwEIZ/K1LwQdUiLlyIuHChICWICxcuXLjwAh6gB+gBPUAP4FFci6lJNAnTdqoD8yAU5vunmWAMaa1HcEMbIXqIEGOKGeZYYoU1thDY44AjTjgD8U5MEu0d6QsvJ55T3xQ5lfbM0tYmffZ1fB/1nSMZg2vKNmDAUFOqIbTc1+PwKivqTOZ6QqDhlEclkzR0nHND/QVWuMoajTVi0tdyG6duiiK8f7rqkgcKSVXN+GbzOSrnZls1xU//175hwpqV0O7X5BY5m+Omv/YobqTnQivya19ZQtS2qtyKSlNuxYaaClVDtqrad64sk+8FHXlvh2Fn3W/O7oXErtVe8G5ld+fvmyyovq76nNEcL5DRhJ4AAAB4nF2KuwqDQBBFz+piMJB0aUIK8UP8goBgY73oYuELBmzz7Rk3hiy5xXDumQuceWHYY7iGuyfhpO3DaeRtxBkXbvo1NlfzoDw40U11cBp5G3HGnWfdebcU7Sr97GRs/LBNToL8Omo6PI6FgpYVoWfWLow0+hnYmEL/Lf92b9dDHWgAAAB4nGNgYsAPeICYmUGFQY1Bg0GHQZ/BgMGQwYjBnMEGABLEAeU=) format('woff');font-display:swap}
+:root {
+  color-scheme:dark;
+  font:16px system-ui,sans-serif;
+  --bg:#08162a;
+  --panel:#11243d;
+  --tile:#192f4d;
+  --line:#355a77;
+  --shadow:#040c1b;
+  --text:#edf8ef;
+  --muted:#a9c6d3;
+  --mint:#8cf1ce;
+  --display:ui-monospace,"Courier New",monospace;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text)}
+button {font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.tank:focus-visible {outline:2px solid var(--mint);outline-offset:3px}
+button:disabled {opacity:.4;cursor:default}
+h1,h2,p {margin:0}
+.shell {max-width:1600px;margin:auto;padding:0 34px 28px}
+.top {
+  min-height:69px;border-bottom:2px solid var(--line);display:flex;gap:12px;
+  align-items:center;justify-content:space-between;
+}
+.brand {display:flex;gap:12px;align-items:center;font:18px "Ocean Wordmark",var(--display);text-transform:uppercase}
+.mark {
+  width:24px;height:18px;flex:none;background:var(--mint);
+  clip-path:polygon(0 0,17% 0,17% 17%,33% 17%,33% 33%,42% 33%,42% 17%,58% 17%,58% 0,83% 0,83% 17%,100% 17%,100% 83%,83% 83%,83% 100%,58% 100%,58% 83%,42% 83%,42% 67%,33% 67%,33% 83%,17% 83%,17% 100%,0 100%);
+}
+.mark::after {content:"";display:block;width:4px;height:4px;margin:5px 0 0 17px;background:var(--bg)}
+main {padding-top:28px}
+.intro {display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+h1 {
+  font:clamp(26px,4.8vw,66px)/1.05 "Ocean Wordmark",var(--display);
+  text-transform:uppercase;color:var(--text);text-shadow:3px 3px #285e78,6px 6px var(--shadow);
+}
+.sub {margin-top:12px;color:var(--muted)}
+.count {padding:7px 10px;border:2px solid var(--line);background:var(--panel);color:var(--mint);white-space:nowrap;font-size:14px}
+.layout {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.tank {
+  min-height:clamp(540px,48vw,660px);position:relative;isolation:isolate;overflow:hidden;
+  border:4px solid var(--line);background:#173b61;box-shadow:5px 5px var(--shadow);
+}
+.tank canvas {position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.tank.is-zoomed #water {touch-action:none;cursor:grab}
+.tank.is-panning #water {cursor:grabbing}
+.glass {position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:8px}
+.mode,.glass button,.view-tools button,.adjust {
+  min-height:40px;padding:5px 10px;border:2px solid var(--line);background:var(--panel);
+  font-size:14px;box-shadow:inset 0 -3px var(--shadow);
+}
+.mode:hover,.glass button:hover,.view-tools button:hover:not(:disabled),.adjust:hover:not(:disabled) {background:#244362}
+button[aria-pressed="true"] {color:var(--mint)}
+.view-tools {
+  position:absolute;inset:auto 12px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;
+}
+.view-tools button {pointer-events:auto;min-height:44px}
+.zoom-group {display:flex;pointer-events:auto}
+.zoom-group button {min-width:40px}
+.zoom-group button+button {border-left:0}
+.zoom-group .zoom-level {min-width:56px;font-family:var(--display)}
+aside {padding:14px;border:2px solid var(--line);background:var(--panel);box-shadow:4px 4px var(--shadow)}
+h2 {font-size:21px;color:var(--mint)}
+aside>p {color:var(--muted);font-size:14px;margin:4px 0 12px}
+.entries {display:grid;gap:6px}
+.card {
+  display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;padding:6px 8px;
+  border:2px solid #304d68;background:var(--tile);align-items:center;
+}
+.card canvas {
+  width:60px;height:56px;background:#101e36;border:2px solid #3b5875;image-rendering:pixelated;
+}
+.name {font-weight:700}
+.latin {color:var(--muted);font:12px var(--display)}
+.stepper {display:flex;align-items:center;gap:8px;margin-top:5px}
+.stepper output {min-width:15px;text-align:center;font:14px var(--display)}
+.adjust {width:34px;min-height:31px;padding:0;line-height:1;font:20px var(--display)}
+.add {color:var(--mint)}
+.note {margin-top:10px;color:var(--muted);font-size:13px}
+.focus .intro,.focus aside {display:none}
+.focus .layout {grid-template-columns:1fr}
+.focus .tank {min-height:calc(100dvh - 120px)}
+@media(max-width:850px) {
+  .shell {padding:0 17px 22px}
+  .layout {grid-template-columns:1fr}
+  .tank {min-height:clamp(375px,62vw,560px)}
+  .entries {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:570px) {
+  .shell {padding:0 12px 18px}
+  .top {min-height:58px}
+  .brand {font-size:15px;gap:7px}
+  .intro {align-items:start;flex-direction:column;gap:10px}
+  .sub {margin-top:8px}
+  .tank {min-height:390px}
+  .entries {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card {grid-template-columns:1fr;padding:7px;gap:6px}
+  .card canvas {width:100%;height:58px;object-fit:contain}
+  .name {font-size:14px}
+  .adjust {min-height:36px}
+}
+@media(max-width:360px) {
+  .view-tools {inset-inline:6px}
+  .view-tools button {padding-inline:6px}
+}
 </style>
 <div class="shell">
 <header class="top">
-<div class="brand"><span class="mark" aria-hidden="true">≈</span> My Little Ocean</div>
+<div class="brand"><span class="mark" aria-hidden="true"></span> My Little Ocean</div>
 <button id="focus" class="mode" type="button" aria-pressed="false">ชมเต็มพื้นที่</button>
 </header>
 <main>
@@ -54,8 +149,8 @@ const catalog = [
   {id:'nudi',name:'นูดี้คลื่นฟ้า',english:'Blue wave',width:96,reefSlot:0,palette:['#142450','#297cea','#8ceafa','#ffac49']},
   {id:'nudi-orchid',name:'นูดี้กล้วยไม้',english:'Orchid',width:96,reefSlot:1,palette:['#4a1d70','#ac4ee8','#fff2ff','#ff9150']},
   {id:'nudi-lime',name:'นูดี้มะนาว',english:'Lime spots',width:96,reefSlot:2,palette:['#101d32','#1a3448','#bcff39','#ff9d36']},
-  {id:'octopus',name:'ปลาหมึกสาย',english:'Octopus',width:138,draw:drawOctopus},
-  {id:'shark',name:'ฉลามวาฬ',english:'Whale shark',width:337,draw:drawShark}
+  {id:'octopus',name:'ปลาหมึกสาย',english:'Octopus',width:138,spriteWidth:32,draw:drawOctopus},
+  {id:'shark',name:'ฉลามวาฬ',english:'Whale shark',width:337,spriteWidth:64,draw:drawShark}
 ];
 const maxCount = 8;
 const storageKey = 'my-little-ocean:v1';
@@ -73,13 +168,11 @@ const water = document.querySelector('#water');
 const tank = water.closest('.tank');
 const ctx = water.getContext('2d');
 const backdrop = document.createElement('canvas');
-const reefBackdrop = document.createElement('canvas');
 const spriteCache = new Map();
 const entries = new Map();
 const animals = [];
 let width = 0;
 let height = 0;
-let pixelRatio = 1;
 let time = 0;
 let lastFrame = null;
 let nextAnimalId = 0;
@@ -137,13 +230,13 @@ function button(label,title,action) {
 }
 for (const species of catalog) {
   const card = document.createElement('article');
-  card.className = species.palette ? 'card is-nudi' : 'card';
-  card.innerHTML = '<canvas width="180" height="160" aria-hidden="true"></canvas><div><div class="name"></div><div class="latin"></div><div class="stepper"></div></div>';
+  card.className = 'card';
+  card.innerHTML = '<canvas width="64" height="64" aria-hidden="true"></canvas><div><div class="name"></div><div class="latin"></div><div class="stepper"></div></div>';
   card.querySelector('.name').textContent = species.name;
   card.querySelector('.latin').textContent = species.english;
   const thumb = card.querySelector('canvas').getContext('2d');
-  thumb.translate(90,80);
-  thumb.scale(143/species.width,143/species.width);
+  thumb.translate(32,32);
+  thumb.scale(56/species.width,56/species.width);
   drawSpecies(thumb,species,0);
   const value = document.createElement('output');
   value.setAttribute('aria-label','จำนวน' + species.name);
@@ -229,70 +322,62 @@ for(const type of ['pointerup','pointercancel','lostpointercapture']) {
   });
 }
 
-function gradient(c,x,y,x2,y2,colors) {
-  const g = c.createLinearGradient(x,y,x2,y2);
-  colors.forEach(([stop,color]) => g.addColorStop(stop,color));
-  return g;
+function drawShark(c,frame) {
+  const tail=[0,2,0,-2][frame];
+  const dark='#122944';
+  const blue='#366c90';
+  polygon(c,[[10,15],[3,7+tail],[0,6+tail],[4,16+tail],[2,24+tail],[5,23+tail],[12,18],[23,19],[30,23],[44,24],[57,22],[63,19],[63,13],[59,10],[50,8],[39,8],[33,3],[29,4],[25,10],[17,12]],dark);
+  polygon(c,[[10,16],[4,10+tail],[7,17+tail],[5,21+tail],[13,17],[24,18],[32,21],[49,22],[60,19],[62,17],[62,14],[58,11],[49,10],[38,10],[32,5],[30,6],[27,11],[18,13]],blue);
+  polygon(c,[[18,16],[25,17],[34,18],[48,17],[60,17],[62,16],[61,19],[56,21],[46,22],[35,22],[28,20]],'#8eb6c2');
+  polygon(c,[[32,18],[39,18],[37,22],[41,27],[36,27],[31,24],[29,20]],dark);
+  polygon(c,[[33,19],[37,19],[35,22],[38,25],[35,24],[31,21]],'#4d86a3');
+  c.fillStyle='#b1eaeb';
+  for(const [x,y] of [[17,15],[21,13],[22,16],[26,12],[28,15],[32,11],[34,14],[38,12],[40,15],[43,11],[45,14],[48,12],[49,16],[53,13]]) {
+    c.fillRect(x,y,x%3===0 ? 2 : 1,1);
+  }
+  c.fillStyle=dark;
+  c.fillRect(57,14,2,2);
+  c.fillRect(59,18,3,1);
+  c.fillRect(50,17,1,2);
+  c.fillRect(52,16,1,2);
+  c.fillStyle='#e2f5df';
+  c.fillRect(57,14,1,1);
 }
-function oval(c,x,y,rx,ry,fill,angle=0) {
-  c.beginPath();
-  c.ellipse(x,y,rx,ry,angle,0,Math.PI*2);
-  c.fillStyle = fill;
-  c.fill();
-}
-function drawShark(c,t) {
-  const bend = Math.sin(t*2.5)*8;
-  c.fillStyle = gradient(c,15,-48,35,38,[[0,'#4f8f9d'],[1,'#174955']]);
-  c.beginPath();
-  c.moveTo(33,-19);c.quadraticCurveTo(18,-33,12,-53);c.quadraticCurveTo(-5,-51,-26,-18);
-  c.moveTo(-17,15);c.quadraticCurveTo(15,55,43,55);c.quadraticCurveTo(37,32,57,11);c.fill();
-  c.fillStyle = gradient(c,0,-40,0,37,[[0,'#66a6ae'],[.36,'#397b8f'],[.62,'#2c657a'],[.86,'#9fb8b5'],[1,'#dbded1']]);
-  c.beginPath();
-  c.moveTo(151,-11);c.bezierCurveTo(122,-42,31,-37,-39,-24);
-  c.bezierCurveTo(-84,-17,-100,-6,-121,-5+bend);
-  c.quadraticCurveTo(-139,-29+bend,-162,-46+bend);
-  c.quadraticCurveTo(-154,-11+bend,-137,1+bend);
-  c.quadraticCurveTo(-153,20+bend,-156,35+bend);
-  c.quadraticCurveTo(-133,25+bend,-119,7+bend);
-  c.bezierCurveTo(-62,6,-40,30,60,34);
-  c.bezierCurveTo(111,37,156,22,154,9);
-  c.quadraticCurveTo(162,2,151,-11);c.fill();
-  c.save();c.clip();
-  for(let row=0;row<5;row++) {
-    for(let i=0;i<18;i++) {
-      const x=-112+i*13+Math.sin(i*2+row)*4;
-      const y=-31+row*10+Math.sin(i*.61+row)*3;
-      oval(c,x,y,1.2+(i%3)*.31,1.1+(row%3)*.28,'#d5f0dfaa');
+
+function drawOctopus(c,frame) {
+  const dark='#592855';
+  const pink='#d76b91';
+  const light='#ffb097';
+  const waves=[0,-1,0,1];
+  for(let i=0;i<4;i++) {
+    const tipY=19+i*3+waves[(frame+i)%4];
+    const tipX=1+i*3;
+    for(const side of [-1,1]) {
+      c.save();
+      if(side===1) {c.translate(32,0);c.scale(-1,1);}
+      polygon(c,[[13,17],[15,21],[tipX+6,tipY+4],[tipX+2,tipY+4],[tipX,tipY+2],[tipX,tipY],[tipX+2,tipY],[tipX+3,tipY+2],[tipX+5,tipY+1],[10,17]],dark);
+      c.fillStyle=i%2 ? '#ae537e' : pink;
+      c.fillRect(tipX+2,tipY+2,4,2);
+      c.fillStyle=light;
+      c.fillRect(tipX+3,tipY+3,1,1);
+      c.restore();
     }
   }
-  c.restore();
-  c.beginPath();c.moveTo(151,10);c.quadraticCurveTo(139,15,124,13);c.strokeStyle='#193840';c.lineWidth=1.5;c.stroke();
-  for(let i=0;i<4;i++) {
-    c.beginPath();c.moveTo(85-i*5,3);c.quadraticCurveTo(84-i*5,9,87-i*5,16);c.strokeStyle='#203f49aa';c.lineWidth=1;c.stroke();
-  }
-  oval(c,130,-4,3.1,2.8,'#0c2129');
-  oval(c,131,-5,1,1,'#eafbf0');
+  polygon(c,[[11,4],[21,4],[25,8],[26,16],[23,21],[19,23],[12,23],[8,20],[6,16],[7,8]],dark);
+  polygon(c,[[12,5],[20,5],[23,8],[25,14],[24,17],[21,20],[11,20],[8,16],[9,9]],pink);
+  polygon(c,[[12,6],[19,6],[22,8],[21,9],[16,8],[12,9],[10,11],[10,9]],light);
+  c.fillStyle=dark;
+  c.fillRect(10,13,3,4);
+  c.fillRect(20,13,3,4);
+  c.fillRect(15,17,3,1);
+  c.fillStyle='#fff0d5';
+  c.fillRect(11,13,1,1);
+  c.fillRect(21,13,1,1);
+  c.fillStyle=light;
+  c.fillRect(9,17,3,1);
+  c.fillRect(21,17,3,1);
 }
-function drawOctopus(c,t) {
-  for(let i=0;i<8;i++) {
-    const side = i < 4 ? -1 : 1;
-    const span = (i%4+1)*12;
-    const curl = Math.sin(t*2+i)*8;
-    c.beginPath();
-    c.moveTo(side*(11+span*.26),2);
-    c.bezierCurveTo(side*(span*.8),35,side*(span+17),31+curl,side*(span+13),14+curl);
-    c.strokeStyle = i%2 ? '#c27893' : '#955978';
-    c.lineWidth = 9;c.lineCap = 'round';c.stroke();
-    oval(c,side*(span+13),20+curl,2.2,1.5,'#ffb7ab');
-  }
-  oval(c,0,-9,29,30,gradient(c,-22,-42,18,23,[[0,'#ffcab2'],[.41,'#d98794'],[1,'#734964']]),.1);
-  for(let i=0;i<15;i++) oval(c,Math.sin(i*8)*22,-10+Math.sin(i*3)*21,1.04,1.04,'#ffe4bc92');
-  for(const side of [-1,1]) {
-    oval(c,side*21,0,7,6,'#f4b993');
-    oval(c,side*22,0,4,2.6,'#22212d');
-    oval(c,side*22+1,-1,1,1,'#ffe6bb');
-  }
-}
+
 function polygon(c,points,color) {
   c.fillStyle=color;
   c.beginPath();
@@ -301,13 +386,7 @@ function polygon(c,points,color) {
   c.fill();
 }
 
-function nudiSprite(species,frame) {
-  if(!spriteCache.has(species.id)) spriteCache.set(species.id,[]);
-  const frames=spriteCache.get(species.id);
-  if(frames[frame]) return frames[frame];
-  const sprite=document.createElement('canvas');
-  sprite.width=sprite.height=32;
-  const c=sprite.getContext('2d');
+function drawNudi(c,frame,species) {
   const [shadow,body,pattern,accent]=species.palette;
   const sway=[0,1,0,-1][frame];
   c.fillStyle='#07152966';
@@ -341,18 +420,24 @@ function nudiSprite(species,frame) {
   }
   c.fillStyle=shadow;
   c.fillRect(27,18,1,1);
-  frames[frame]=sprite;
-  return sprite;
 }
 
 function drawSpecies(c,species,t) {
-  if(!species.palette) {
-    species.draw(c,t);
-    return;
-  }
+  if(!spriteCache.has(species.id)) spriteCache.set(species.id,[]);
+  const frames=spriteCache.get(species.id);
   const frame=Math.floor(t*5)%4;
+  if(!frames[frame]) {
+    const sprite=document.createElement('canvas');
+    sprite.width=species.spriteWidth ?? 32;
+    sprite.height=32;
+    const draw=species.draw ?? drawNudi;
+    draw(sprite.getContext('2d'),frame,species);
+    frames[frame]=sprite;
+  }
+  const sprite=frames[frame];
+  const h=species.width*sprite.height/sprite.width;
   c.imageSmoothingEnabled=false;
-  c.drawImage(nudiSprite(species,frame),-48,-54,96,96);
+  c.drawImage(sprite,-species.width/2,species.palette ? -54 : -h/2,species.width,h);
 }
 
 function randomGenerator(seed) {
@@ -363,82 +448,40 @@ function randomGenerator(seed) {
 }
 function makeBackdrop() {
   if(!width || !height) return;
-  makePixelReef();
-  backdrop.width=water.width;
-  backdrop.height=water.height;
-  const b=backdrop.getContext('2d');
-  b.scale(pixelRatio,pixelRatio);
-  b.fillStyle=gradient(b,0,0,0,height,night
-    ? [[0,'#254562'],[.46,'#103047'],[1,'#050d20']]
-    : [[0,'#429398'],[.27,'#196275'],[.69,'#0b3449'],[1,'#081b2a']]);
-  b.fillRect(0,0,width,height);
-  const glow=b.createRadialGradient(width*.47,-height*.06,0,width*.47,0,width*.78);
-  glow.addColorStop(0,night?'#b5caeb6c':'#c1ffe0ab');
-  glow.addColorStop(1,'#9effed00');
-  b.fillStyle=glow;b.fillRect(0,0,width,height);
-  const random=randomGenerator(812);
-  for(let layer=0;layer<4;layer++) {
-    b.fillStyle=['#123744','#0c2937','#0a202d','#06151f'][layer];
-    b.beginPath();b.moveTo(0,height);
-    for(let i=0;i<=36;i++) {
-      const x=i/36*width;
-      const edge=Math.abs(i-18)/18;
-      const y=height*(.81+layer*.044-(.29-layer*.05)*edge**2-random()*.045);
-      b.lineTo(x,y);
-    }
-    b.lineTo(width,height);b.fill();
-  }
-  for(let i=0;i<170;i++) {
-    const x=random()*width;
-    const edge=Math.abs(x/width-.5)*2;
-    const y=height*(.94-edge**2*.18+random()*.10);
-    const size=(3+random()*31)*Math.min(1,width/680);
-    oval(b,x,y,size,size*.35,['#102c37','#183845','#0b222c','#203e46'][i%4],random()-.5);
-  }
-  for(let i=0;i<26;i++) {
-    const right=i%2===0;
-    const x=(right?.83+random()*.19:random()*.20)*width;
-    const y=height*(.93+random()*.095-Math.abs(x/width-.5)**2*.3);
-    const size=(16+random()*48)*Math.min(1,width/570);
-    b.strokeStyle=['#406b65','#245151','#90565a','#ac7167'][i%4];
-    b.lineCap='round';
-    for(let branch=-2;branch<=2;branch++) {
-      const tip=x+branch*size*.26;
-      b.lineWidth=(branch===0?3:2)*Math.min(1,width/570);
-      b.beginPath();b.moveTo(x,y);b.quadraticCurveTo(tip,y-size*.48,tip,y-size*(.74+random()*.35));b.stroke();
-      for(let twig=1;twig<=2;twig++) {
-        const yy=y-size*(.28+twig*.19);
-        b.beginPath();b.moveTo(x+(tip-x)*.7,yy);b.lineTo(tip+(twig%2?-1:1)*size*.15,yy-size*.2);b.stroke();
-      }
-    }
-  }
-  for(let i=0;i<34;i++) {
-    const x=width*(.28+random()*.27);
-    const y=height*(.865+random()*.055);
-    const size=(1+random()*12)*Math.min(1,width/650);
-    oval(b,x,y,size,size*.56,['#254750','#385954','#704f59','#9a7263'][i%4],random()-.5);
-  }
-}
-function makePixelReef() {
-  const w=reefBackdrop.width=320;
-  const h=reefBackdrop.height=Math.round(w*height/width);
-  const c=reefBackdrop.getContext('2d');
+  const w=backdrop.width=Math.min(400,Math.round(width*.55));
+  const h=backdrop.height=Math.max(1,Math.round(w*height/width));
+  const c=backdrop.getContext('2d');
   const random=randomGenerator(1483);
-  const waterColors=night ? ['#05162e','#08234a','#0a3b60','#115375'] : ['#13517c','#197c9d','#229fba','#51c7cd'];
   const rockColors=night ? ['#10172d','#212748','#343a5d','#50597d'] : ['#332b4d','#554467','#816085','#b98794'];
   const coralColors=night ? ['#6e3d82','#c15b8a','#47768c','#76a777'] : ['#b962a1','#f69598','#65c4c2','#c1cd78'];
-  c.fillStyle=gradient(c,0,h,0,0,waterColors.map((color,i) => [i/3,color]));
+  const bands=night
+    ? ['#123955','#11314f','#102c4b','#0d2744','#0b203e','#091a36','#091731','#08142a']
+    : ['#53c6ca','#3db1bf','#319fb8','#268dac','#217f9e','#1d7296','#19658b','#155580'];
+  c.fillStyle=bands.at(-1);
   c.fillRect(0,0,w,h);
-
-  for(let i=0;i<9;i++) {
-    const x=w*(.25+i*.035);
-    polygon(c,[[x,h*.55],[x+9,h*.55],[x-13,h*.83],[x-29,h*.83]],night?'#5dd8ff11':'#c4fff02a');
+  for(const [i,color] of bands.entries()) {
+    const y=Math.floor(i*h*.105);
+    c.fillStyle=color;
+    c.fillRect(0,y,w,Math.ceil(h*.105)+1);
   }
-  for(let i=0;i<240;i++) {
-    const x=random()*w;
-    const y=h*(.54+random()*.35);
-    c.fillStyle=night?'#8bdcf851':'#d5fff979';
-    c.fillRect(Math.floor(x),Math.floor(y),1+Math.floor(random()*2),1);
+  for(let i=0;i<78;i++) {
+    const x=Math.floor(random()*w);
+    const y=Math.floor(random()*h*.15);
+    c.fillStyle=night?'#76cced26':'#cafbf05c';
+    c.fillRect(x,y,3+Math.floor(random()*17),1);
+  }
+  for(let i=0;i<7;i++) {
+    const x=Math.round(w*(.24+i*.09));
+    polygon(c,[[x,0],[x+w*.028,0],[x-w*.01,h*.75],[x-w*.07,h*.75]],night?'#5dd8ff13':'#c4fff024');
+  }
+  for(let layer=0;layer<2;layer++) {
+    const ridge=[[0,h],[0,h*(.7+layer*.09)]];
+    for(let x=0;x<=w+6;x+=6) {
+      const y=Math.round(h*(.73+layer*.075)+Math.sin(x*.075+layer)*h*.04+random()*3);
+      ridge.push([x,y],[x+6,y]);
+    }
+    ridge.push([w,h]);
+    polygon(c,ridge,night?['#14213d','#19243e'][layer]:['#265f7d','#3b5776'][layer]);
   }
   for(let layer=0;layer<4;layer++) {
     for(let i=0;i<37;i++) {
@@ -465,36 +508,24 @@ const particleRandom=randomGenerator(40);
 const particles=Array.from({length:99},() => [particleRandom(),particleRandom(),particleRandom()]);
 function paint() {
   if(!width || !height) return;
-  ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+  ctx.setTransform(water.width/width,0,0,water.height/height,0,0);
   ctx.translate(width*(.5-camera.x*camera.zoom),height*(.5-camera.y*camera.zoom));
   ctx.scale(camera.zoom,camera.zoom);
-  ctx.imageSmoothingEnabled=!camera.reef;
-  ctx.drawImage(camera.reef ? reefBackdrop : backdrop,0,0,width,height);
-  if(!camera.reef) paintWater();
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(backdrop,0,0,width,height);
+  paintWater();
   paintAnimals();
 }
 
 function paintWater() {
-  for(let i=0;i<10;i++) {
-    const origin=width*(.19+i*.051);
-    const drift=Math.sin(time*.18+i*.78)*width*.06;
-    ctx.beginPath();
-    ctx.moveTo(origin,0);
-    ctx.lineTo(origin+width*.023,0);
-    ctx.lineTo(origin+drift+width*(i-4)*.068,height*.89);
-    ctx.lineTo(origin+drift+width*(i-5)*.075,height*.89);
-    ctx.fillStyle=gradient(ctx,0,0,0,height,[[0,night?'#c0dfff12':'#b7ffdd28'],[1,'#b7ffdd00']]);
-    ctx.fill();
-  }
+  const pixel=width/water.width;
   for(const [x,y,z] of particles) {
     const yy=((y-time*.006*(1+z))%1+1)%1*height;
     const xx=x*width+Math.sin(time*.33+y*49)*5;
-    oval(ctx,xx,yy,.52+z*1.53,.52+z*1.53,z>.88?'#d5ffef62':'#c5fff132');
+    const size=(z>.84 ? 2 : 1)*pixel;
+    ctx.fillStyle=z>.84?'#d5ffef78':'#c5fff140';
+    ctx.fillRect(Math.round(xx/pixel)*pixel,Math.round(yy/pixel)*pixel,size,size);
   }
-  const vignette=ctx.createRadialGradient(width*.5,height*.37,Math.min(width,height)*.17,width*.5,height*.50,Math.hypot(width,height)*.53);
-  vignette.addColorStop(0,'#00101b00');
-  vignette.addColorStop(1,'#000f1c99');
-  ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
 }
 
 function paintAnimals() {
@@ -537,9 +568,8 @@ new ResizeObserver(() => {
   const bounds=water.getBoundingClientRect();
   width=bounds.width;
   height=bounds.height;
-  pixelRatio=Math.min(devicePixelRatio || 1,2);
-  water.width=Math.round(width*pixelRatio);
-  water.height=Math.round(height*pixelRatio);
+  water.width=Math.max(1,Math.round(width/Math.max(2,width/440)));
+  water.height=Math.max(1,Math.round(height*water.width/Math.max(1,width)));
   makeBackdrop();
   paint();
 }).observe(water);
