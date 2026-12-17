@@ -299,7 +299,7 @@ function resetView() {
 zoomIn.addEventListener('click',() => view(camera.zoom+.5,camera.x,camera.y));
 zoomOut.addEventListener('click',() => view(camera.zoom-.5,camera.x,camera.y));
 zoomReset.addEventListener('click',resetView);
-reef.addEventListener('click',() => camera.reef ? resetView() : view(2.75,.43,.77,true));
+reef.addEventListener('click',() => camera.reef ? resetView() : view(2.35,.43,.77,true));
 tank.addEventListener('keydown',(event) => {
   if(camera.zoom === 1) return;
   if(event.key === 'Escape') resetView();
